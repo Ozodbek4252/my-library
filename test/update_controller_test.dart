@@ -27,6 +27,9 @@ class FakeUpdateService implements UpdateService {
   String get repo => 'a/b';
 
   @override
+  Duration get idleTimeout => Duration.zero;
+
+  @override
   Future<ReleaseInfo?> fetchLatest() async {
     fetches++;
     return latest;

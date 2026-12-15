@@ -19,6 +19,9 @@ class _Service implements UpdateService {
 
   @override
   String get repo => 'a/b';
+
+  @override
+  Duration get idleTimeout => Duration.zero;
   @override
   Future<ReleaseInfo?> fetchLatest() async => latest;
   @override
