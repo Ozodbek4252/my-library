@@ -1668,4 +1668,39 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get enrichGenre => 'genre';
+
+  @override
+  String get updateCheck => 'Check for updates';
+
+  @override
+  String get updateChecking => 'Checking…';
+
+  @override
+  String get updateUpToDate => 'You have the newest version';
+
+  @override
+  String updateAvailable(String version) {
+    return 'Version $version is ready';
+  }
+
+  @override
+  String get updateButton => 'Update';
+
+  @override
+  String get updateDownloading => 'Downloading…';
+
+  @override
+  String get updateFailed =>
+      'Couldn\'t update. Check your internet and try again.';
+
+  @override
+  String get updateRetry => 'Try again';
+
+  @override
+  String updateBanner(String version) {
+    return 'New version $version is ready. Tap to update.';
+  }
+
+  @override
+  String get updateNotes => 'What\'s new';
 }

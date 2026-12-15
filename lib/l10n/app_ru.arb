@@ -497,5 +497,15 @@
   "enrichSeries": "серия",
   "enrichSeriesNumber": "номер в серии",
   "enrichFirstPublished": "первое издание",
-  "enrichGenre": "жанр"
+  "enrichGenre": "жанр",
+  "updateCheck": "Проверить обновления",
+  "updateChecking": "Проверка…",
+  "updateUpToDate": "У вас последняя версия",
+  "updateAvailable": "Версия {version} готова",
+  "updateButton": "Обновить",
+  "updateDownloading": "Загрузка…",
+  "updateFailed": "Не удалось обновить. Проверьте интернет и попробуйте снова.",
+  "updateRetry": "Повторить",
+  "updateBanner": "Новая версия {version} готова. Нажмите, чтобы обновить.",
+  "updateNotes": "Что нового"
 }

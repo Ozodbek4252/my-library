@@ -15,13 +15,13 @@ import '../../../core/widgets/app_sheet.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/layout.dart';
 import '../../library/presentation/library_providers.dart';
+import '../application/update_controller.dart';
+import 'widgets/update_sheet.dart';
 import '../../statistics/presentation/statistics_screen.dart';
 
 /// Identity, a shortcut into statistics, and the app's settings.
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
-
-  static const _version = '1.0';
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -30,6 +30,8 @@ class ProfileScreen extends ConsumerWidget {
     final shelves = ref.watch(shelfCountProvider).value ?? 0;
     final stats = ref.watch(statisticsProvider).value;
     final feedbackUrl = ref.watch(feedbackUrlProvider);
+    final updateSupported = ref.watch(updateSupportedProvider);
+    final version = ref.watch(installedVersionProvider).value?.name ?? '';
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(
@@ -185,6 +187,16 @@ class ProfileScreen extends ConsumerWidget {
                 verticalPadding: 14,
                 onTap: () => _openFeedback(context, feedbackUrl),
               ),
+            if (updateSupported)
+              FieldRow(
+                label: context.l10n.updateCheck,
+                value: ref.watch(updateControllerProvider) is UpdateChecking
+                    ? context.l10n.updateChecking
+                    : '',
+                labelWidth: 160,
+                verticalPadding: 14,
+                onTap: () => checkForUpdate(context, ref),
+              ),
             FieldRow(
               label: context.l10n.profileShowOnboarding,
               value: '',
@@ -197,7 +209,7 @@ class ProfileScreen extends ConsumerWidget {
             ),
             FieldRow(
               label: context.l10n.profileVersion,
-              value: _version,
+              value: version,
               labelWidth: 160,
               verticalPadding: 14,
               last: true,
@@ -206,7 +218,7 @@ class ProfileScreen extends ConsumerWidget {
         ),
         const SizedBox(height: 28),
         Text(
-          context.l10n.profileFooter(_version),
+          context.l10n.profileFooter(version),
           textAlign: TextAlign.center,
           style: AppText.sans(size: 11.5, color: AppColors.faintest),
         ),

@@ -903,5 +903,29 @@
   "enrichSeries": "series",
   "enrichSeriesNumber": "series number",
   "enrichFirstPublished": "first published",
-  "enrichGenre": "genre"
+  "enrichGenre": "genre",
+  "updateCheck": "Check for updates",
+  "updateChecking": "Checking…",
+  "updateUpToDate": "You have the newest version",
+  "updateAvailable": "Version {version} is ready",
+  "updateButton": "Update",
+  "updateDownloading": "Downloading…",
+  "updateFailed": "Couldn't update. Check your internet and try again.",
+  "updateRetry": "Try again",
+  "updateBanner": "New version {version} is ready. Tap to update.",
+  "updateNotes": "What's new",
+  "@updateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "@updateBanner": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
 }

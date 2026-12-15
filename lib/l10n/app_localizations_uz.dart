@@ -1668,4 +1668,39 @@ class AppL10nUz extends AppL10n {
 
   @override
   String get enrichGenre => 'janr';
+
+  @override
+  String get updateCheck => 'Yangilanishni tekshirish';
+
+  @override
+  String get updateChecking => 'Tekshirilmoqda…';
+
+  @override
+  String get updateUpToDate => 'Sizda eng yangi versiya bor';
+
+  @override
+  String updateAvailable(String version) {
+    return '$version versiyasi tayyor';
+  }
+
+  @override
+  String get updateButton => 'Yangilash';
+
+  @override
+  String get updateDownloading => 'Yuklanmoqda…';
+
+  @override
+  String get updateFailed =>
+      'Yangilab boʻlmadi. Internetni tekshirib, qayta urinib koʻring.';
+
+  @override
+  String get updateRetry => 'Qayta urinish';
+
+  @override
+  String updateBanner(String version) {
+    return 'Yangi $version versiya tayyor. Yangilash uchun bosing.';
+  }
+
+  @override
+  String get updateNotes => 'Nima yangi';
 }
