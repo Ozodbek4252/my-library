@@ -8,12 +8,16 @@ class ReleaseInfo {
     required this.build,
     required this.notes,
     required this.apkUrl,
+    this.size = 0,
   });
 
   final String versionName;
   final int build;
   final String notes;
   final Uri apkUrl;
+
+  /// Size of the APK in bytes, or 0 when GitHub did not say.
+  final int size;
 
   static final _tag = RegExp(r'^v?(\d+\.\d+\.\d+)\+(\d+)$');
 
@@ -35,6 +39,7 @@ class ReleaseInfo {
           build: int.parse(match.group(2)!),
           notes: '${json['body'] ?? ''}',
           apkUrl: url,
+          size: asset['size'] is int ? asset['size'] as int : 0,
         );
       }
     }

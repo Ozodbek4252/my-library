@@ -10,11 +10,18 @@ import 'release_info.dart';
 
 /// Finds, downloads and installs the newest build from GitHub Releases.
 class UpdateService {
-  UpdateService({http.Client? client, required this.repo, Directory? cacheDir})
-      : _client = client ?? http.Client(),
+  UpdateService({
+    http.Client? client,
+    required this.repo,
+    Directory? cacheDir,
+    this.idleTimeout = const Duration(seconds: 30),
+  })  : _client = client ?? http.Client(),
         _cacheDir = cacheDir;
 
   final String repo;
+
+  /// A download that sends nothing for this long is given up.
+  final Duration idleTimeout;
   final http.Client _client;
   final Directory? _cacheDir;
 
@@ -44,25 +51,39 @@ class UpdateService {
     final base = _cacheDir ?? await getTemporaryDirectory();
     final folder = Directory('${base.path}/update')..createSync(recursive: true);
     final file = File('${folder.path}/shelf-${release.build}.apk');
-    if (file.existsSync()) file.deleteSync();
+
+    // A finished file of the right size is kept, so a reader who backed out of
+    // the installer does not wait for the same download twice.
+    if (file.existsSync()) {
+      if (release.size > 0 && file.lengthSync() == release.size) {
+        onProgress(1);
+        return file;
+      }
+      file.deleteSync();
+    }
 
     IOSink? sink;
     try {
-      final response =
-          await _client.send(http.Request('GET', release.apkUrl));
+      final response = await _client
+          .send(http.Request('GET', release.apkUrl))
+          .timeout(idleTimeout);
       if (response.statusCode != 200) {
         throw HttpException('Download failed (${response.statusCode})');
       }
       final total = response.contentLength ?? 0;
       var received = 0;
       sink = file.openWrite();
-      await for (final chunk in response.stream) {
+      await for (final chunk in response.stream.timeout(idleTimeout)) {
         sink.add(chunk);
         received += chunk.length;
         if (total > 0) onProgress(received / total);
       }
       await sink.close();
       sink = null;
+      // A connection that closes early must not reach the installer.
+      if (release.size > 0 && received != release.size) {
+        throw HttpException('Download ended early ($received of ${release.size})');
+      }
       onProgress(1);
       return file;
     } catch (_) {

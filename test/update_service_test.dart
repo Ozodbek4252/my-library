@@ -21,6 +21,7 @@ final _release = ReleaseInfo(
   build: 2,
   notes: '',
   apkUrl: Uri.parse('https://x/app.apk'),
+  size: 4,
 );
 
 void main() {
@@ -106,5 +107,49 @@ void main() {
       throwsA(isA<HttpException>()),
     );
     expect(dir.listSync(recursive: true).whereType<File>(), isEmpty);
+  });
+
+  test('a download that ends short of the expected size throws', () async {
+    final s = service(MockClient.streaming((_, _) async {
+      return http.StreamedResponse(Stream.value([1, 2]), 200);
+    }));
+    await expectLater(
+      s.download(_release, onProgress: (_) {}),
+      throwsA(isA<HttpException>()),
+    );
+    expect(dir.listSync(recursive: true).whereType<File>(), isEmpty);
+  });
+
+  test('a stalled download times out and leaves no file', () async {
+    final s = UpdateService(
+      client: MockClient.streaming((_, _) async {
+        // Sends two bytes, then goes quiet and never closes.
+        final body = StreamController<List<int>>()..add([1, 2]);
+        return http.StreamedResponse(body.stream, 200, contentLength: 4);
+      }),
+      repo: 'a/b',
+      cacheDir: dir,
+      idleTimeout: const Duration(milliseconds: 50),
+    );
+    await expectLater(
+      s.download(_release, onProgress: (_) {}),
+      throwsA(isA<TimeoutException>()),
+    );
+    expect(dir.listSync(recursive: true).whereType<File>(), isEmpty);
+  });
+
+  test('a finished APK of the right size is reused, not downloaded again',
+      () async {
+    var requests = 0;
+    final s = service(MockClient.streaming((_, _) async {
+      requests++;
+      return http.StreamedResponse(Stream.value([1, 2, 3, 4]), 200);
+    }));
+    await s.download(_release, onProgress: (_) {});
+    final seen = <double>[];
+    final file = await s.download(_release, onProgress: seen.add);
+    expect(requests, 1);
+    expect(file.readAsBytesSync(), [1, 2, 3, 4]);
+    expect(seen.last, 1.0);
   });
 }

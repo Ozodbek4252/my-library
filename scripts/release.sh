@@ -15,6 +15,16 @@ fi
 
 cd "$(dirname "$0")/.."
 
+if [ "$(git branch --show-current)" != "master" ]; then
+  echo "Release from the master branch only. Merge your work first." >&2
+  exit 1
+fi
+
+if ! gh auth status >/dev/null 2>&1; then
+  echo "Not logged in to GitHub. Run: gh auth login" >&2
+  exit 1
+fi
+
 if [ -n "$(git status --porcelain)" ]; then
   echo "The git tree is not clean. Commit or stash your changes first." >&2
   exit 1
@@ -30,7 +40,7 @@ tag="v${name}+${next}"
 echo "Releasing ${tag} (was ${current})"
 
 # If the build fails, put the old version back so the tree stays clean.
-trap 'git checkout -- pubspec.yaml' ERR
+trap 'git checkout -- pubspec.yaml' ERR INT
 
 # macOS sed needs an empty backup suffix; this form works on both systems.
 sed -i.bak "s/^version: .*/version: ${name}+${next}/" pubspec.yaml
@@ -44,9 +54,12 @@ git commit -m "chore: release ${tag}"
 git tag "$tag"
 git push origin HEAD "$tag"
 
-gh release create "$tag" \
-  build/app/outputs/flutter-apk/app-release.apk \
-  --title "$tag" \
-  --notes "$notes"
+apk=build/app/outputs/flutter-apk/app-release.apk
+if ! gh release create "$tag" "$apk" --title "$tag" --notes "$notes"; then
+  echo "The tag ${tag} is pushed but the release was not created." >&2
+  echo "Do not run this script again. Retry just this step:" >&2
+  echo "  gh release create \"$tag\" $apk --title \"$tag\" --notes \"...\"" >&2
+  exit 1
+fi
 
 echo "Done. Phones will see ${tag} the next time the app checks for updates."

@@ -14,6 +14,7 @@ Map<String, dynamic> release({
             {
               'name': 'app.apk',
               'browser_download_url': 'https://x/app.apk',
+              'size': 4,
             },
           ],
     };
@@ -25,6 +26,7 @@ void main() {
     expect(r.build, 2);
     expect(r.notes, 'Fix');
     expect(r.apkUrl, Uri.parse('https://x/app.apk'));
+    expect(r.size, 4);
   });
 
   test('a missing body becomes empty notes', () {
