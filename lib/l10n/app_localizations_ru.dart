@@ -1698,4 +1698,39 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get enrichGenre => 'жанр';
+
+  @override
+  String get updateCheck => 'Проверить обновления';
+
+  @override
+  String get updateChecking => 'Проверка…';
+
+  @override
+  String get updateUpToDate => 'У вас последняя версия';
+
+  @override
+  String updateAvailable(String version) {
+    return 'Версия $version готова';
+  }
+
+  @override
+  String get updateButton => 'Обновить';
+
+  @override
+  String get updateDownloading => 'Загрузка…';
+
+  @override
+  String get updateFailed =>
+      'Не удалось обновить. Проверьте интернет и попробуйте снова.';
+
+  @override
+  String get updateRetry => 'Повторить';
+
+  @override
+  String updateBanner(String version) {
+    return 'Новая версия $version готова. Нажмите, чтобы обновить.';
+  }
+
+  @override
+  String get updateNotes => 'Что нового';
 }

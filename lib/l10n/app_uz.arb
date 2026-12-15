@@ -497,5 +497,15 @@
   "enrichSeries": "turkum",
   "enrichSeriesNumber": "turkumdagi raqam",
   "enrichFirstPublished": "birinchi nashr",
-  "enrichGenre": "janr"
+  "enrichGenre": "janr",
+  "updateCheck": "Yangilanishni tekshirish",
+  "updateChecking": "Tekshirilmoqda…",
+  "updateUpToDate": "Sizda eng yangi versiya bor",
+  "updateAvailable": "{version} versiyasi tayyor",
+  "updateButton": "Yangilash",
+  "updateDownloading": "Yuklanmoqda…",
+  "updateFailed": "Yangilab boʻlmadi. Internetni tekshirib, qayta urinib koʻring.",
+  "updateRetry": "Qayta urinish",
+  "updateBanner": "Yangi {version} versiya tayyor. Yangilash uchun bosing.",
+  "updateNotes": "Nima yangi"
 }

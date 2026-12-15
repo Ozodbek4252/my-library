@@ -65,7 +65,7 @@ void main() {
   });
 
   test('download writes the file and reports progress up to 1.0', () async {
-    final s = service(MockClient.streaming((_, __) async {
+    final s = service(MockClient.streaming((_, _) async {
       return http.StreamedResponse(
         Stream.fromIterable([
           [1, 2],
@@ -82,7 +82,7 @@ void main() {
   });
 
   test('a download cut halfway leaves no file and throws', () async {
-    final s = service(MockClient.streaming((_, __) async {
+    final s = service(MockClient.streaming((_, _) async {
       Stream<List<int>> body() async* {
         yield [1, 2];
         throw const SocketException('cut');
@@ -98,7 +98,7 @@ void main() {
   });
 
   test('a non-200 download throws and leaves no file', () async {
-    final s = service(MockClient.streaming((_, __) async {
+    final s = service(MockClient.streaming((_, _) async {
       return http.StreamedResponse(Stream.value([1]), 404);
     }));
     await expectLater(
