@@ -140,6 +140,24 @@ Covers ISBN validation and barcode parsing, duplicate/edition/copy resolution,
 search, filters, sorting, reading progress, statistics, the seed data, and the
 screens themselves.
 
+## Releasing an update
+
+The app is not on Google Play. Friends install it from a GitHub Release, and
+the app updates itself from the same place (Profile → Check for updates).
+
+```sh
+scripts/release.sh "What changed in this build"
+```
+
+This raises the build number, builds the release APK, tags it, and publishes
+it with `gh`. Notes:
+
+- Build releases only on the same Mac every time. Android installs an update
+  over the old app only if both use the same signing key.
+- Whoever uses the app must install the first build with this feature by hand,
+  once. Older builds have no update button.
+- Android only. The Profile row is hidden on other platforms.
+
 ## Deliberately not built
 
 No price tracking or alerts, no lending tracker, no recommendations, no shelf
