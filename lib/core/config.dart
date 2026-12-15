@@ -36,4 +36,7 @@ abstract final class AppConfig {
       String.fromEnvironment('FEEDBACK_URL', defaultValue: '');
 
   static bool get hasFeedbackUrl => feedbackUrl.trim().isNotEmpty;
+
+  /// The GitHub repository whose latest release holds the newest APK.
+  static const updateRepo = 'Ozodbek4252/my-library';
 }
