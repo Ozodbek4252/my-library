@@ -31,7 +31,11 @@ class ProfileScreen extends ConsumerWidget {
     final stats = ref.watch(statisticsProvider).value;
     final feedbackUrl = ref.watch(feedbackUrlProvider);
     final updateSupported = ref.watch(updateSupportedProvider);
-    final version = ref.watch(installedVersionProvider).value?.name ?? '';
+    final installed = ref.watch(installedVersionProvider).value;
+    final version = installed?.name ?? '';
+    // The build number is what changes on every release.
+    final fullVersion =
+        installed == null ? '' : '${installed.name} (${installed.build})';
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(
@@ -56,7 +60,7 @@ class ProfileScreen extends ConsumerWidget {
                 width: 52,
                 height: 52,
                 alignment: Alignment.center,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.ink,
                   shape: BoxShape.circle,
                 ),
@@ -173,9 +177,10 @@ class ProfileScreen extends ConsumerWidget {
             ),
             FieldRow(
               label: context.l10n.profileAppearance,
-              value: context.l10n.profileAppearanceValue,
+              value: _themeName(context, settings.themeMode),
               labelWidth: 160,
               verticalPadding: 14,
+              onTap: () => _showThemes(context, ref, settings.themeMode),
             ),
             // Hidden rather than dead when no link is configured: a button
             // that goes nowhere is worse than no button.
@@ -209,7 +214,7 @@ class ProfileScreen extends ConsumerWidget {
             ),
             FieldRow(
               label: context.l10n.profileVersion,
-              value: version,
+              value: fullVersion,
               labelWidth: 160,
               verticalPadding: 14,
               last: true,
@@ -245,6 +250,47 @@ class ProfileScreen extends ConsumerWidget {
     if (!opened && context.mounted) {
       AppToast.show(context, l10n.toastCouldNotOpenFeedback, success: false);
     }
+  }
+
+  static String _themeName(BuildContext context, AppThemeMode mode) =>
+      switch (mode) {
+        AppThemeMode.light => context.l10n.themeLight,
+        AppThemeMode.dark => context.l10n.themeDark,
+        AppThemeMode.system => context.l10n.themeSystem,
+      };
+
+  Future<void> _showThemes(
+    BuildContext context,
+    WidgetRef ref,
+    AppThemeMode current,
+  ) async {
+    final picked = await showAppSheet<AppThemeMode>(
+      context,
+      builder: (sheetContext) => AppSheet(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(context.l10n.profileAppearance, style: AppText.sheetTitle),
+            const SizedBox(height: 14),
+            PaperCard(
+              children: [
+                for (final mode in AppThemeMode.values)
+                  FieldRow(
+                    label: _themeName(context, mode),
+                    labelWidth: 200,
+                    value: mode == current ? '✓' : '',
+                    verticalPadding: 14,
+                    last: mode == AppThemeMode.values.last,
+                    onTap: () => Navigator.of(sheetContext).pop(mode),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+    if (picked == null || picked == current) return;
+    await ref.read(settingsProvider.notifier).setThemeMode(picked);
   }
 
   /// The interface language. Each option is written in itself, so someone who
@@ -428,7 +474,7 @@ class _TappableCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const AppIcon(
+              AppIcon(
                 AppIcons.chevronRight,
                 size: 16,
                 color: AppColors.faint,

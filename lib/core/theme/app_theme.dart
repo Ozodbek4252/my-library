@@ -6,7 +6,9 @@ import 'typography.dart';
 
 abstract final class AppTheme {
   static ThemeData build() {
-    const scheme = ColorScheme.light(
+    final dark = AppColors.isDark;
+    final base = dark ? const ColorScheme.dark() : const ColorScheme.light();
+    final scheme = base.copyWith(
       primary: AppColors.ink,
       onPrimary: AppColors.paper,
       secondary: AppColors.accent,
@@ -23,10 +25,10 @@ abstract final class AppTheme {
       scaffoldBackgroundColor: AppColors.paper,
       fontFamily: 'InstrumentSans',
       splashFactory: InkRipple.splashFactory,
-      highlightColor: const Color(0x0F1A1714),
-      textSelectionTheme: const TextSelectionThemeData(
+      highlightColor: dark ? const Color(0x14F2ECE0) : const Color(0x0F1A1714),
+      textSelectionTheme: TextSelectionThemeData(
         cursorColor: AppColors.accent,
-        selectionColor: Color(0x338A3B2C),
+        selectionColor: AppColors.accent.withValues(alpha: .2),
         selectionHandleColor: AppColors.accent,
       ),
       textTheme: TextTheme(
@@ -38,7 +40,7 @@ abstract final class AppTheme {
       ),
       // The design has no Material app bars, dividers or cards of its own —
       // every surface is drawn explicitly by the feature widgets.
-      dividerTheme: const DividerThemeData(
+      dividerTheme: DividerThemeData(
         color: AppColors.rule,
         thickness: 1,
         space: 1,

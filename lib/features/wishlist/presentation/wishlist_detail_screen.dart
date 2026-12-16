@@ -37,7 +37,7 @@ class WishlistDetailScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppColors.paper,
       body: entry.when(
-        loading: () => const Center(
+        loading: () => Center(
           child: SizedBox(
             width: 20,
             height: 20,

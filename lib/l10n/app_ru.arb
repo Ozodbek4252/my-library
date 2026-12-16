@@ -437,7 +437,6 @@
   "profileSampleReset": "Сбросить",
   "profileLanguage": "Язык",
   "profileAppearance": "Оформление",
-  "profileAppearanceValue": "Бумага",
   "profileShowOnboarding": "Показать вступление снова",
   "profileFeedback": "Обратная связь",
   "toastCouldNotOpenFeedback": "Не удалось открыть Telegram",
@@ -507,5 +506,8 @@
   "updateFailed": "Не удалось обновить. Проверьте интернет и попробуйте снова.",
   "updateRetry": "Повторить",
   "updateBanner": "Новая версия {version} готова. Нажмите, чтобы обновить.",
-  "updateNotes": "Что нового"
+  "updateNotes": "Что нового",
+  "themeLight": "Светлая",
+  "themeDark": "Тёмная",
+  "themeSystem": "Как в системе"
 }

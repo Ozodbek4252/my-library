@@ -148,10 +148,10 @@ class _ImportExportScreenState extends ConsumerState<ImportExportScreen> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const AppIcon(
+                AppIcon(
                   AppIcons.info,
                   size: 18,
-                  color: Color(0xFF8A6B3A),
+                  color: AppColors.noticeAccent,
                   strokeWidth: 2,
                 ),
                 const SizedBox(width: 11),
@@ -164,7 +164,7 @@ class _ImportExportScreenState extends ConsumerState<ImportExportScreen> {
                         style: AppText.sans(
                           size: 13.5,
                           weight: 600,
-                          color: const Color(0xFF6B5B3E),
+                          color: AppColors.noticeInk,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -173,7 +173,7 @@ class _ImportExportScreenState extends ConsumerState<ImportExportScreen> {
                         style: AppText.sans(
                           size: 12.5,
                           height: 1.5,
-                          color: const Color(0xFF6B5B3E),
+                          color: AppColors.noticeInk,
                         ),
                       ),
                     ],
@@ -225,7 +225,7 @@ class _ExportRowTile extends StatelessWidget {
           decoration: BoxDecoration(
             border: last
                 ? null
-                : const Border(bottom: BorderSide(color: AppColors.ruleInner)),
+                : Border(bottom: BorderSide(color: AppColors.ruleInner)),
           ),
           child: Row(
             children: [
@@ -241,7 +241,7 @@ class _ExportRowTile extends StatelessWidget {
                   mark,
                   style: AppText.serif(
                     size: 13,
-                    color: const Color(0xFF5A5248),
+                    color: AppColors.inkSoft,
                   ),
                 ),
               ),
@@ -266,7 +266,7 @@ class _ExportRowTile extends StatelessWidget {
                 ),
               ),
               if (busy)
-                const SizedBox(
+                SizedBox(
                   width: 15,
                   height: 15,
                   child: CircularProgressIndicator(
@@ -275,7 +275,7 @@ class _ExportRowTile extends StatelessWidget {
                   ),
                 )
               else
-                const AppIcon(
+                AppIcon(
                   AppIcons.chevronRight,
                   size: 15,
                   color: AppColors.chevron,

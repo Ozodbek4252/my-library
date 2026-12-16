@@ -1465,9 +1465,6 @@ class AppL10nEn extends AppL10n {
   String get profileAppearance => 'Appearance';
 
   @override
-  String get profileAppearanceValue => 'Paper';
-
-  @override
   String get profileShowOnboarding => 'Show onboarding again';
 
   @override
@@ -1703,4 +1700,13 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get updateNotes => 'What\'s new';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeSystem => 'System';
 }

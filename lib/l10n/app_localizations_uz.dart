@@ -1464,9 +1464,6 @@ class AppL10nUz extends AppL10n {
   String get profileAppearance => 'Koʻrinish';
 
   @override
-  String get profileAppearanceValue => 'Qogʻoz';
-
-  @override
   String get profileShowOnboarding => 'Tanishtiruvni qayta koʻrsatish';
 
   @override
@@ -1703,4 +1700,13 @@ class AppL10nUz extends AppL10n {
 
   @override
   String get updateNotes => 'Nima yangi';
+
+  @override
+  String get themeLight => 'Yorugʻ';
+
+  @override
+  String get themeDark => 'Qorongʻi';
+
+  @override
+  String get themeSystem => 'Telefondagidek';
 }

@@ -802,7 +802,6 @@
   "profileSampleReset": "Reset",
   "profileLanguage": "Language",
   "profileAppearance": "Appearance",
-  "profileAppearanceValue": "Paper",
   "profileShowOnboarding": "Show onboarding again",
   "profileFeedback": "Feedback",
   "toastCouldNotOpenFeedback": "Couldn't open Telegram",
@@ -927,5 +926,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System"
 }

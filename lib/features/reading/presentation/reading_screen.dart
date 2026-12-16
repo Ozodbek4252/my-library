@@ -76,7 +76,7 @@ class _NowTab extends ConsumerWidget {
     final upNext = ref.watch(upNextProvider).value ?? const <LibraryEntry>[];
 
     return reading.when(
-      loading: () => const Padding(
+      loading: () => Padding(
         padding: EdgeInsets.only(top: 40),
         child: Center(
           child: SizedBox(
@@ -315,7 +315,7 @@ class _HistoryTab extends ConsumerWidget {
     final history = ref.watch(readingHistoryProvider);
 
     return history.when(
-      loading: () => const Padding(
+      loading: () => Padding(
         padding: EdgeInsets.only(top: 40),
         child: Center(
           child: SizedBox(
@@ -372,7 +372,7 @@ class _HistoryTab extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.symmetric(vertical: 11),
               margin: const EdgeInsets.only(bottom: 6),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 border: Border(
                   top: BorderSide(color: AppColors.ruleStrong),
                   bottom: BorderSide(color: AppColors.ruleStrong),
@@ -439,7 +439,7 @@ class _HistoryRow extends StatelessWidget {
       onTap: () => context.push(Routes.bookDetails(entry.work.id)),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 13),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: Border(bottom: BorderSide(color: AppColors.rule)),
         ),
         child: Row(

@@ -517,7 +517,7 @@ class _ScannerChrome extends StatelessWidget {
                 child: AppIcon(
                   AppIcons.flash,
                   size: 16,
-                  color: torchOn ? AppColors.ink : AppColors.onboardingText,
+                  color: torchOn ? AppColors.sceneInk : AppColors.onboardingText,
                 ),
               ),
             ),
@@ -671,7 +671,7 @@ class _CameraMessage extends StatelessWidget {
                         label: primaryLabel!,
                         height: 50,
                         background: AppColors.onboardingText,
-                        foreground: AppColors.ink,
+                        foreground: AppColors.sceneInk,
                         onPressed: onPrimary,
                       ),
                     ),
@@ -758,7 +758,7 @@ class _ManualIsbnSheetState extends State<_ManualIsbnSheet> {
               ),
               child: Row(
                 children: [
-                  const AppIcon(
+                  AppIcon(
                     AppIcons.keyboard,
                     size: 17,
                     color: AppColors.muted2,

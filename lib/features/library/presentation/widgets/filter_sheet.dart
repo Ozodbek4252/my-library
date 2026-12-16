@@ -41,7 +41,7 @@ class FilterSheet extends ConsumerWidget {
             ],
           ),
           options.when(
-            loading: () => const Padding(
+            loading: () => Padding(
               padding: EdgeInsets.symmetric(vertical: 40),
               child: Center(
                 child: SizedBox(
@@ -128,7 +128,7 @@ class SortSheet extends ConsumerWidget {
               },
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   border: Border(bottom: BorderSide(color: AppColors.rule)),
                 ),
                 child: Row(
@@ -143,7 +143,7 @@ class SortSheet extends ConsumerWidget {
                       ),
                     ),
                     if (option == current)
-                      const AppIcon(
+                      AppIcon(
                         AppIcons.check,
                         size: 17,
                         color: AppColors.accent,

@@ -155,7 +155,7 @@ class _EditCopyScreenState extends ConsumerState<EditCopyScreen> {
       lastDate: now,
       builder: (context, child) => Theme(
         data: Theme.of(context).copyWith(
-          colorScheme: const ColorScheme.light(
+          colorScheme: ColorScheme.light(
             primary: AppColors.ink,
             onPrimary: AppColors.paper,
             surface: AppColors.paperRaised,
@@ -197,7 +197,7 @@ class _EditCopyScreenState extends ConsumerState<EditCopyScreen> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Scaffold(
+      return Scaffold(
         backgroundColor: AppColors.paper,
         body: Center(
           child: SizedBox(
@@ -383,7 +383,7 @@ class _EditCopyScreenState extends ConsumerState<EditCopyScreen> {
                 style: AppText.serif(
                   size: 15,
                   height: 1.55,
-                  color: const Color(0xFF332E28),
+                  color: AppColors.noteInk,
                   fontStyle: FontStyle.italic,
                 ),
                 decoration: InputDecoration(

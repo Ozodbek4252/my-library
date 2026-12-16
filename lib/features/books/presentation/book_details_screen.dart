@@ -43,7 +43,7 @@ class BookDetailsScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppColors.paper,
       body: details.when(
-        loading: () => const Center(
+        loading: () => Center(
           child: SizedBox(
             width: 20,
             height: 20,
@@ -359,7 +359,7 @@ class _Hero extends ConsumerWidget {
                 child: const AppIcon(
                   AppIcons.chevronLeft,
                   size: 17,
-                  color: AppColors.paper,
+                  color: AppColors.onScene,
                 ),
               ),
               Row(
@@ -383,7 +383,7 @@ class _Hero extends ConsumerWidget {
                       style: TextStyle(
                         fontSize: 17,
                         height: 1,
-                        color: AppColors.paper,
+                        color: AppColors.onScene,
                       ),
                     ),
                   ),
@@ -533,13 +533,13 @@ class _MenuRow extends StatelessWidget {
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 14),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             border: Border(bottom: BorderSide(color: AppColors.rule)),
           ),
           child: Row(
             children: [
               Expanded(child: Text(label, style: AppText.sans(size: 15))),
-              const AppIcon(
+              AppIcon(
                 AppIcons.chevronRight,
                 size: 15,
                 color: AppColors.chevron,
@@ -629,7 +629,7 @@ class _GlassButton extends StatelessWidget {
                   style: AppText.sans(
                     size: 13,
                     weight: 600,
-                    color: AppColors.paper,
+                    color: AppColors.onScene,
                   ),
                 ),
               ),
@@ -741,7 +741,7 @@ class _EditionsRow extends StatelessWidget {
                         shadows: const [],
                         // Separates the two spines where they overlap.
                         border: i == 1
-                            ? const Border(
+                            ? Border(
                                 left: BorderSide(
                                   color: AppColors.paperRaised,
                                   width: 1.5,
@@ -774,7 +774,7 @@ class _EditionsRow extends StatelessWidget {
                 ],
               ),
             ),
-            const AppIcon(
+            AppIcon(
               AppIcons.chevronRight,
               size: 16,
               color: AppColors.faint,
@@ -902,7 +902,7 @@ class _PhotoStrip extends ConsumerWidget {
               height: 66,
               child: CustomPaint(
                 painter: const DashedBorderPainter(radius: 10),
-                child: const Center(
+                child: Center(
                   child: Text(
                     '+',
                     style: TextStyle(fontSize: 19, color: AppColors.muted2),
@@ -963,7 +963,7 @@ class _PhotoTile extends StatelessWidget {
                   style: AppText.sans(
                     size: 9,
                     weight: 600,
-                    color: AppColors.paper,
+                    color: AppColors.onScene,
                   ),
                 ),
               ),

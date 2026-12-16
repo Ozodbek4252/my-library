@@ -37,7 +37,7 @@ class EditionsScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppColors.paper,
       body: details.when(
-        loading: () => const Center(
+        loading: () => Center(
           child: SizedBox(
             width: 20,
             height: 20,
@@ -214,13 +214,13 @@ class _EditionCard extends ConsumerWidget {
                           AppPill(
                             label: context.l10n.editionsReadingCopy,
                             background: AppColors.paperChip,
-                            foreground: const Color(0xFF6B635A),
+                            foreground: AppColors.inkMid,
                           )
                         else if (edition.copies.any((c) => c.isGift))
                           AppPill(
                             label: context.l10n.editionsGiftTag,
                             background: AppColors.paperChip,
-                            foreground: const Color(0xFF6B635A),
+                            foreground: AppColors.inkMid,
                           ),
                       ],
                     ),
@@ -331,7 +331,7 @@ class _EditionCard extends ConsumerWidget {
                               BorderRadius.circular(AppRadius.button),
                           border: Border.all(color: AppColors.accentBorder),
                         ),
-                        child: const Center(
+                        child: Center(
                           child: AppIcon(
                             AppIcons.trash,
                             size: 16,

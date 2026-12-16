@@ -39,13 +39,14 @@ class OutlinedSurface extends StatelessWidget {
     super.key,
     required this.child,
     this.radius = AppRadius.card,
-    this.background = AppColors.paperRaised,
+    Color? background,
     this.border,
-  });
+  }) : _background = background;
 
   final Widget child;
   final double radius;
-  final Color background;
+  final Color? _background;
+  Color get background => _background ?? AppColors.paperRaised;
   final BoxBorder? border;
 
   @override
@@ -74,14 +75,15 @@ class PaperCard extends StatelessWidget {
     required this.children,
     this.padding = EdgeInsets.zero,
     this.radius = AppRadius.card,
-    this.background = AppColors.paperRaised,
+    Color? background,
     this.border,
-  });
+  }) : _background = background;
 
   final List<Widget> children;
   final EdgeInsets padding;
   final double radius;
-  final Color background;
+  final Color? _background;
+  Color get background => _background ?? AppColors.paperRaised;
   final BoxBorder? border;
 
   @override
@@ -136,7 +138,7 @@ class FieldRow extends StatelessWidget {
       decoration: BoxDecoration(
         border: last
             ? null
-            : const Border(bottom: BorderSide(color: AppColors.ruleInner)),
+            : Border(bottom: BorderSide(color: AppColors.ruleInner)),
       ),
       child: Row(
         children: [
@@ -164,7 +166,7 @@ class FieldRow extends StatelessWidget {
           if (trailing != null) ...[const SizedBox(width: 8), trailing!],
           if (onTap != null && trailing == null) ...[
             const SizedBox(width: 8),
-            const AppIcon(
+            AppIcon(
               AppIcons.chevronRight,
               size: 15,
               color: AppColors.chevron,
@@ -279,14 +281,16 @@ class ProgressTrack extends StatelessWidget {
     super.key,
     required this.value,
     this.height = 5,
-    this.background = AppColors.rule,
-    this.fill = AppColors.accent,
-  });
+    Color? background,
+    Color? fill,
+  }) : _background = background, _fill = fill;
 
   final double value;
   final double height;
-  final Color background;
-  final Color fill;
+  final Color? _background;
+  Color get background => _background ?? AppColors.rule;
+  final Color? _fill;
+  Color get fill => _fill ?? AppColors.accent;
 
   @override
   Widget build(BuildContext context) {

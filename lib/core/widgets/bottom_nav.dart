@@ -45,9 +45,9 @@ class AppBottomNav extends StatelessWidget {
         child: Container(
           height: height + bottomInset,
           padding: EdgeInsets.only(top: 9, left: 8, right: 8, bottom: bottomInset),
-          decoration: const BoxDecoration(
-            color: Color(0xEDF7F3EB),
-            border: Border(top: BorderSide(color: Color(0xFFE4DCCC))),
+          decoration: BoxDecoration(
+            color: AppColors.navBg,
+            border: Border(top: BorderSide(color: AppColors.navBorder)),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,

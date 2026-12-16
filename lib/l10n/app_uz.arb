@@ -437,7 +437,6 @@
   "profileSampleReset": "Tiklash",
   "profileLanguage": "Til",
   "profileAppearance": "Koʻrinish",
-  "profileAppearanceValue": "Qogʻoz",
   "profileShowOnboarding": "Tanishtiruvni qayta koʻrsatish",
   "profileFeedback": "Fikr-mulohaza",
   "toastCouldNotOpenFeedback": "Telegramni ochib boʻlmadi",
@@ -507,5 +506,8 @@
   "updateFailed": "Yangilab boʻlmadi. Internetni tekshirib, qayta urinib koʻring.",
   "updateRetry": "Qayta urinish",
   "updateBanner": "Yangi {version} versiya tayyor. Yangilash uchun bosing.",
-  "updateNotes": "Nima yangi"
+  "updateNotes": "Nima yangi",
+  "themeLight": "Yorugʻ",
+  "themeDark": "Qorongʻi",
+  "themeSystem": "Telefondagidek"
 }

@@ -45,7 +45,7 @@ class EditableFieldRow extends StatelessWidget {
       decoration: BoxDecoration(
         border: last
             ? null
-            : const Border(bottom: BorderSide(color: AppColors.ruleInner)),
+            : Border(bottom: BorderSide(color: AppColors.ruleInner)),
       ),
       child: Row(
         crossAxisAlignment:
@@ -124,7 +124,7 @@ class PickerFieldRow extends StatelessWidget {
           decoration: BoxDecoration(
             border: last
                 ? null
-                : const Border(bottom: BorderSide(color: AppColors.ruleInner)),
+                : Border(bottom: BorderSide(color: AppColors.ruleInner)),
           ),
           child: Row(
             children: [
@@ -146,7 +146,7 @@ class PickerFieldRow extends StatelessWidget {
                   ),
                 ),
               ),
-              const AppIcon(
+              AppIcon(
                 AppIcons.chevronRight,
                 size: 14,
                 color: AppColors.chevron,

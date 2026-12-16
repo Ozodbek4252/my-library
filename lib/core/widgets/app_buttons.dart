@@ -12,19 +12,21 @@ class PrimaryButton extends StatelessWidget {
     this.height = 52,
     this.icon,
     this.expand = true,
-    this.background = AppColors.ink,
-    this.foreground = AppColors.paper,
+    Color? background,
+    Color? foreground,
     this.fontSize = 15,
     this.busy = false,
-  });
+  }) : _background = background, _foreground = foreground;
 
   final String label;
   final VoidCallback? onPressed;
   final double height;
   final Widget? icon;
   final bool expand;
-  final Color background;
-  final Color foreground;
+  final Color? _background;
+  Color get background => _background ?? AppColors.ink;
+  final Color? _foreground;
+  Color get foreground => _foreground ?? AppColors.paper;
   final double fontSize;
   final bool busy;
 
@@ -89,16 +91,17 @@ class SecondaryButton extends StatelessWidget {
     required this.onPressed,
     this.height = 48,
     this.expand = true,
-    this.foreground = AppColors.ink,
+    Color? foreground,
     this.fontSize = 14,
     this.fontWeight = 500,
-  });
+  }) : _foreground = foreground;
 
   final String label;
   final VoidCallback? onPressed;
   final double height;
   final bool expand;
-  final Color foreground;
+  final Color? _foreground;
+  Color get foreground => _foreground ?? AppColors.ink;
   final double fontSize;
   final double fontWeight;
 
@@ -144,14 +147,15 @@ class TextActionButton extends StatelessWidget {
     super.key,
     required this.label,
     required this.onPressed,
-    this.color = AppColors.accent,
+    Color? color,
     this.fontSize = 14.5,
     this.fontWeight = 600,
-  });
+  }) : _color = color;
 
   final String label;
   final VoidCallback? onPressed;
-  final Color color;
+  final Color? _color;
+  Color get color => _color ?? AppColors.accent;
   final double fontSize;
   final double fontWeight;
 
@@ -244,7 +248,7 @@ class DashedButton extends StatelessWidget {
     return GestureDetector(
       onTap: onPressed,
       child: CustomPaint(
-        painter: const DashedBorderPainter(
+        painter: DashedBorderPainter(
           color: AppColors.dashed,
           radius: AppRadius.button,
         ),
@@ -257,7 +261,7 @@ class DashedButton extends StatelessWidget {
               style: AppText.sans(
                 size: 14.5,
                 weight: 600,
-                color: const Color(0xFF5A5248),
+                color: AppColors.inkSoft,
               ),
             ),
           ),
@@ -271,14 +275,15 @@ class DashedButton extends StatelessWidget {
 /// dropzone and the "add another edition" button.
 class DashedBorderPainter extends CustomPainter {
   const DashedBorderPainter({
-    this.color = AppColors.dashed,
+    Color? color,
     this.radius = 3,
     this.strokeWidth = 1.5,
     this.dash = 5,
     this.gap = 4,
-  });
+  }) : _color = color;
 
-  final Color color;
+  final Color? _color;
+  Color get color => _color ?? AppColors.dashed;
   final double radius;
   final double strokeWidth;
   final double dash;
@@ -323,14 +328,15 @@ class CircleIconButton extends StatelessWidget {
     required this.child,
     required this.onPressed,
     this.size = 34,
-    this.background = AppColors.paperRaised,
+    Color? background,
     this.border,
-  });
+  }) : _background = background;
 
   final Widget child;
   final VoidCallback? onPressed;
   final double size;
-  final Color background;
+  final Color? _background;
+  Color get background => _background ?? AppColors.paperRaised;
   final BoxBorder? border;
 
   @override

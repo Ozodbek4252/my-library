@@ -12,9 +12,9 @@ import '../theme/typography.dart';
       ReadingStatus.reading =>
         (bg: AppColors.progressBg, fg: AppColors.progressFg),
       ReadingStatus.unread =>
-        (bg: AppColors.paperChip, fg: const Color(0xFF6B635A)),
+        (bg: AppColors.paperChip, fg: AppColors.inkMid),
       ReadingStatus.dnf =>
-        (bg: const Color(0xFFEEE9E4), fg: const Color(0xFF8A7F74)),
+        (bg: AppColors.pillMutedBg, fg: AppColors.pillMutedFg),
       ReadingStatus.rereading =>
         (bg: AppColors.successBg, fg: AppColors.successFg),
     };
@@ -23,7 +23,7 @@ import '../theme/typography.dart';
       Priority.high =>
         (bg: AppColors.accentWashStrong, fg: AppColors.accent),
       Priority.medium =>
-        (bg: AppColors.paperChip, fg: const Color(0xFF6B635A)),
+        (bg: AppColors.paperChip, fg: AppColors.inkMid),
       Priority.low => (bg: AppColors.paperChip, fg: AppColors.faint),
     };
 
@@ -207,7 +207,7 @@ class TagPill extends StatelessWidget {
             style: AppText.sans(
               size: 12,
               weight: 500,
-              color: const Color(0xFF5A5248),
+              color: AppColors.inkSoft,
             ),
           ),
         ),

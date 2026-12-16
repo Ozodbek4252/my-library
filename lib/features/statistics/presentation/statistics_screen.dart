@@ -29,7 +29,7 @@ class StatisticsScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppColors.paper,
       body: stats.when(
-        loading: () => const Center(
+        loading: () => Center(
           child: SizedBox(
             width: 20,
             height: 20,
@@ -231,7 +231,7 @@ class _MonthChart extends StatelessWidget {
     return Container(
       height: 118,
       padding: const EdgeInsets.only(bottom: 20),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: AppColors.ruleStrong)),
       ),
       child: Row(
@@ -378,16 +378,16 @@ class _GenreBars extends StatelessWidget {
                       height: 7,
                       child: Stack(
                         children: [
-                          const Positioned.fill(
+                          Positioned.fill(
                             child: ColoredBox(color: AppColors.barEmpty),
                           ),
                           FractionallySizedBox(
                             widthFactor:
                                 max == 0 ? 0 : (slice.count / max).clamp(0.0, 1.0),
                             heightFactor: 1,
-                            child: const DecoratedBox(
+                            child: DecoratedBox(
                               decoration: BoxDecoration(
-                                color: Color(0xFF5A5248),
+                                color: AppColors.inkSoft,
                               ),
                             ),
                           ),
@@ -430,7 +430,7 @@ class _AuthorRow extends StatelessWidget {
         decoration: BoxDecoration(
           border: last
               ? null
-              : const Border(bottom: BorderSide(color: AppColors.ruleInner)),
+              : Border(bottom: BorderSide(color: AppColors.ruleInner)),
         ),
         child: Row(
           children: [

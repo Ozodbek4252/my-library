@@ -207,7 +207,7 @@ class _LibraryHeader extends ConsumerWidget {
             onTap: () => ref.read(settingsProvider.notifier).toggleStatsStrip(),
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 11),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 border: Border(
                   top: BorderSide(color: AppColors.ruleStrong),
                   bottom: BorderSide(color: AppColors.ruleStrong),
@@ -240,7 +240,7 @@ class _LibraryHeader extends ConsumerWidget {
                   ),
                   child: Row(
                     children: [
-                      const AppIcon(
+                      AppIcon(
                         AppIcons.search,
                         size: 15,
                         color: AppColors.muted2,
@@ -266,7 +266,7 @@ class _LibraryHeader extends ConsumerWidget {
                           onTap: () => ref
                               .read(libraryQueryProvider.notifier)
                               .setSearch(''),
-                          child: const Padding(
+                          child: Padding(
                             padding: EdgeInsets.only(left: 6),
                             child: AppIcon(
                               AppIcons.close,
@@ -397,7 +397,7 @@ class _ViewToggle extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: const Color(0xFFEBE4D7),
+        color: AppColors.segmentTrack,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
@@ -537,7 +537,7 @@ class _LoadMoreFooter extends StatelessWidget {
     if (loaded == 0 || loaded >= total) {
       return const SizedBox(height: AppSpacing.navClearance);
     }
-    return const Padding(
+    return Padding(
       padding: EdgeInsets.only(top: 24, bottom: AppSpacing.navClearance),
       child: Center(
         child: SizedBox(

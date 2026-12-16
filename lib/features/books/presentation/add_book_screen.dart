@@ -447,7 +447,7 @@ class _AddBookScreenState extends ConsumerState<AddBookScreen> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Scaffold(
+      return Scaffold(
         backgroundColor: AppColors.paper,
         body: Center(
           child: SizedBox(
@@ -677,7 +677,7 @@ class _ScanIsbnButton extends StatelessWidget {
               color: AppColors.ink,
               borderRadius: BorderRadius.circular(9),
             ),
-            child: const AppIcon(
+            child: AppIcon(
               AppIcons.barcode,
               size: 17,
               color: AppColors.paper,
@@ -715,7 +715,7 @@ class _CoverRow extends StatelessWidget {
             width: 76,
             height: 114,
             child: busy
-                ? const Center(
+                ? Center(
                     child: SizedBox(
                       width: 18,
                       height: 18,
@@ -748,7 +748,7 @@ class _CoverRow extends StatelessWidget {
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                const AppIcon(
+                                AppIcon(
                                   AppIcons.image,
                                   size: 18,
                                   color: AppColors.faint,

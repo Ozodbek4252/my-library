@@ -13,7 +13,7 @@ TextStyle _serifStyle({
   double weight = 400,
   double? height,
   double? letterSpacing,
-  Color color = AppColors.ink,
+  Color? color,
   FontStyle? fontStyle,
 }) {
   return TextStyle(
@@ -21,7 +21,7 @@ TextStyle _serifStyle({
     fontSize: size,
     height: height,
     letterSpacing: letterSpacing == null ? null : letterSpacing * size,
-    color: color,
+    color: color ?? AppColors.ink,
     fontStyle: fontStyle,
     fontWeight: _weightOf(weight),
     fontVariations: [FontVariation('wght', weight)],
@@ -33,14 +33,14 @@ TextStyle _sansStyle({
   double weight = 400,
   double? height,
   double? letterSpacing,
-  Color color = AppColors.ink,
+  Color? color,
 }) {
   return TextStyle(
     fontFamily: _sans,
     fontSize: size,
     height: height,
     letterSpacing: letterSpacing == null ? null : letterSpacing * size,
-    color: color,
+    color: color ?? AppColors.ink,
     fontWeight: _weightOf(weight),
     fontVariations: [FontVariation('wght', weight)],
   );
@@ -68,7 +68,7 @@ abstract final class AppText {
   static TextStyle get note => _serifStyle(
         size: 15.5,
         height: 1.55,
-        color: Color(0xFF332E28),
+        color: AppColors.noteInk,
         fontStyle: FontStyle.italic,
       );
 
@@ -110,7 +110,7 @@ abstract final class AppText {
     double weight = 400,
     double? height,
     double? letterSpacing,
-    Color color = AppColors.ink,
+    Color? color,
     FontStyle? fontStyle,
   }) =>
       _serifStyle(
@@ -127,7 +127,7 @@ abstract final class AppText {
     double weight = 400,
     double? height,
     double? letterSpacing,
-    Color color = AppColors.ink,
+    Color? color,
   }) =>
       _sansStyle(
         size: size,

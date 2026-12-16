@@ -102,7 +102,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                       ),
                       child: Row(
                         children: [
-                          const AppIcon(
+                          AppIcon(
                             AppIcons.search,
                             size: 15,
                             color: AppColors.ink,
@@ -137,7 +137,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                                 _controller.clear();
                                 setState(() => _query = '');
                               },
-                              child: const Padding(
+                              child: Padding(
                                 padding: EdgeInsets.only(left: 6),
                                 child: AppIcon(
                                   AppIcons.close,
@@ -208,7 +208,7 @@ class _SearchResults extends ConsumerWidget {
     final results = ref.watch(_searchResultsProvider(query));
 
     return results.when(
-      loading: () => const Padding(
+      loading: () => Padding(
         padding: EdgeInsets.only(top: 40),
         child: Center(
           child: SizedBox(
@@ -376,7 +376,7 @@ class _SearchAllEditionsState extends ConsumerState<_SearchAllEditions> {
       children: [
         SectionLabel(context.l10n.searchAllEditionsSection, top: 6),
         if (_loading)
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(vertical: 20),
             child: Center(
               child: SizedBox(
@@ -451,7 +451,7 @@ class _ExternalResultRow extends ConsumerWidget {
       },
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 13),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: Border(bottom: BorderSide(color: AppColors.rule)),
         ),
         child: Row(
@@ -490,7 +490,7 @@ class _ExternalResultRow extends ConsumerWidget {
               ),
             ),
             const SizedBox(width: 10),
-            const AppIcon(AppIcons.plus, size: 16, color: AppColors.accent),
+            AppIcon(AppIcons.plus, size: 16, color: AppColors.accent),
           ],
         ),
       ),
@@ -548,12 +548,12 @@ class _SearchSuggestions extends ConsumerWidget {
                   onTap: () => onPick(recent.query),
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 13),
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       border: Border(bottom: BorderSide(color: AppColors.rule)),
                     ),
                     child: Row(
                       children: [
-                        const AppIcon(
+                        AppIcon(
                           AppIcons.clock,
                           size: 15,
                           color: AppColors.faint,
@@ -642,7 +642,7 @@ class _ScanPromo extends StatelessWidget {
               color: AppColors.ink,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const AppIcon(
+            child: AppIcon(
               AppIcons.barcode,
               size: 18,
               color: AppColors.paper,

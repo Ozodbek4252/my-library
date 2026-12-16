@@ -109,7 +109,7 @@ class OnboardingScreen extends ConsumerWidget {
                   _OnboardingButton(
                     label: context.l10n.onboardingStart,
                     background: AppColors.onboardingText,
-                    foreground: AppColors.ink,
+                    foreground: AppColors.sceneInk,
                     onTap: () => _start(context, ref, Routes.library),
                   ),
                   const SizedBox(height: 10),

@@ -25,12 +25,29 @@ enum AppLanguage {
       .firstWhere((l) => l.code == code, orElse: () => AppLanguage.english);
 }
 
+/// How the app is coloured. [system] follows the phone.
+enum AppThemeMode {
+  light,
+  dark,
+  system;
+
+  static AppThemeMode fromName(String? name) => AppThemeMode.values
+      .firstWhere((m) => m.name == name, orElse: () => AppThemeMode.light);
+
+  bool isDark(Brightness phone) => switch (this) {
+        AppThemeMode.light => false,
+        AppThemeMode.dark => true,
+        AppThemeMode.system => phone == Brightness.dark,
+      };
+}
+
 /// The handful of preferences the design says are remembered per user: the
 /// grid/list choice, the sort order, whether the stats strip is shown, and
 /// whether onboarding has been seen.
 class AppSettings {
   const AppSettings({
     this.language = AppLanguage.english,
+    this.themeMode = AppThemeMode.light,
     this.onboardingComplete = false,
     this.libraryView = LibraryView.grid,
     this.sort = SortOption.recentlyAdded,
@@ -39,6 +56,7 @@ class AppSettings {
   });
 
   final AppLanguage language;
+  final AppThemeMode themeMode;
   final bool onboardingComplete;
   final LibraryView libraryView;
   final SortOption sort;
@@ -47,6 +65,7 @@ class AppSettings {
 
   AppSettings copyWith({
     AppLanguage? language,
+    AppThemeMode? themeMode,
     bool? onboardingComplete,
     LibraryView? libraryView,
     SortOption? sort,
@@ -55,6 +74,7 @@ class AppSettings {
   }) =>
       AppSettings(
         language: language ?? this.language,
+        themeMode: themeMode ?? this.themeMode,
         onboardingComplete: onboardingComplete ?? this.onboardingComplete,
         libraryView: libraryView ?? this.libraryView,
         sort: sort ?? this.sort,
@@ -70,12 +90,14 @@ class SettingsNotifier extends Notifier<AppSettings> {
   static const _stats = 'library_stats_strip';
   static const _captions = 'library_captions';
   static const _language = 'app_language';
+  static const _theme = 'app_theme';
 
   @override
   AppSettings build() {
     final prefs = ref.watch(preferencesProvider);
     return AppSettings(
       language: AppLanguage.fromCode(prefs.getString(_language)),
+      themeMode: AppThemeMode.fromName(prefs.getString(_theme)),
       onboardingComplete: prefs.getBool(_onboarding) ?? false,
       libraryView: prefs.getString(_view) == LibraryView.list.name
           ? LibraryView.list
@@ -89,6 +111,11 @@ class SettingsNotifier extends Notifier<AppSettings> {
   Future<void> setLanguage(AppLanguage language) async {
     state = state.copyWith(language: language);
     await ref.read(preferencesProvider).setString(_language, language.code);
+  }
+
+  Future<void> setThemeMode(AppThemeMode mode) async {
+    state = state.copyWith(themeMode: mode);
+    await ref.read(preferencesProvider).setString(_theme, mode.name);
   }
 
   Future<void> completeOnboarding() async {

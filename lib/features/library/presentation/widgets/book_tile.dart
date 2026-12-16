@@ -34,11 +34,11 @@ class CoverStatusBadge extends StatelessWidget {
           width: 17,
           height: 17,
           alignment: Alignment.center,
-          decoration: const BoxDecoration(
-            color: Color(0xEBF7F3EB),
+          decoration: BoxDecoration(
+            color: AppColors.badgeBg,
             shape: BoxShape.circle,
           ),
-          child: const AppIcon(
+          child: AppIcon(
             AppIcons.check,
             size: 10,
             color: AppColors.successFg,
@@ -173,7 +173,7 @@ class BookListRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 13),
         decoration: BoxDecoration(
           border: showDivider
-              ? const Border(bottom: BorderSide(color: AppColors.rule))
+              ? Border(bottom: BorderSide(color: AppColors.rule))
               : null,
         ),
         child: Row(

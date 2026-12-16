@@ -97,7 +97,7 @@ class _ToastBodyState extends State<_ToastBody>
                     widget.success ? AppIcons.check : AppIcons.alert,
                     size: 17,
                     color: widget.success
-                        ? const Color(0xFFB5D0A8)
+                        ? AppColors.toastCheck
                         : AppColors.highlight,
                   ),
                   const SizedBox(width: 10),

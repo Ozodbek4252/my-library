@@ -1493,9 +1493,6 @@ class AppL10nRu extends AppL10n {
   String get profileAppearance => 'Оформление';
 
   @override
-  String get profileAppearanceValue => 'Бумага';
-
-  @override
   String get profileShowOnboarding => 'Показать вступление снова';
 
   @override
@@ -1733,4 +1730,13 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get updateNotes => 'Что нового';
+
+  @override
+  String get themeLight => 'Светлая';
+
+  @override
+  String get themeDark => 'Тёмная';
+
+  @override
+  String get themeSystem => 'Как в системе';
 }

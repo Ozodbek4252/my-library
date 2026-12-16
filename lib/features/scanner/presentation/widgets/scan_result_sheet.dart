@@ -333,8 +333,8 @@ class _BookBlock extends StatelessWidget {
                     if ((work.rating ?? 0) > 0)
                       AppPill(
                         label: context.l10n.ratingOf(work.rating),
-                        background: const Color(0xFFEFE7D8),
-                        foreground: const Color(0xFF7A6136),
+                        background: AppColors.seriesBg,
+                        foreground: AppColors.seriesFg,
                         height: 26,
                         fontSize: 11.5,
                         horizontalPadding: 10,
@@ -444,7 +444,7 @@ class _CopyRow extends StatelessWidget {
         color: highlighted ? AppColors.highlightWash : null,
         border: last
             ? null
-            : const Border(bottom: BorderSide(color: AppColors.ruleInner)),
+            : Border(bottom: BorderSide(color: AppColors.ruleInner)),
       ),
       child: Row(
         children: [
@@ -578,7 +578,7 @@ class _InfoNote extends StatelessWidget {
           AppIcon(
             icon,
             size: 16,
-            color: const Color(0xFF8A6B3A),
+            color: AppColors.noticeAccent,
             strokeWidth: 2,
           ),
           const SizedBox(width: 9),
@@ -588,7 +588,7 @@ class _InfoNote extends StatelessWidget {
               style: AppText.sans(
                 size: 12.5,
                 height: 1.4,
-                color: const Color(0xFF6B5B3E),
+                color: AppColors.noticeInk,
               ),
             ),
           ),
@@ -631,7 +631,7 @@ class ScanErrorSheet extends StatelessWidget {
                   color: AppColors.accentWashStrong,
                   borderRadius: BorderRadius.circular(11),
                 ),
-                child: const AppIcon(
+                child: AppIcon(
                   AppIcons.alert,
                   size: 19,
                   color: AppColors.accent,

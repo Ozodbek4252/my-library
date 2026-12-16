@@ -11,13 +11,14 @@ class AppIcon extends StatelessWidget {
     this.icon, {
     super.key,
     this.size = 21,
-    this.color = AppColors.ink,
+    Color? color,
     this.strokeWidth,
-  });
+  }) : _color = color;
 
   final AppIconData icon;
   final double size;
-  final Color color;
+  final Color? _color;
+  Color get color => _color ?? AppColors.ink;
   final double? strokeWidth;
 
   @override

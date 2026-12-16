@@ -72,7 +72,7 @@ class WishlistScreen extends ConsumerWidget {
         ],
         const SizedBox(height: 8),
         entries.when(
-          loading: () => const Padding(
+          loading: () => Padding(
             padding: EdgeInsets.only(top: 40),
             child: Center(
               child: SizedBox(
@@ -153,7 +153,7 @@ class _WishlistRow extends StatelessWidget {
       onTap: () => context.push(Routes.wishlistDetail(entry.item.id)),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 15),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: Border(bottom: BorderSide(color: AppColors.rule)),
         ),
         child: Row(

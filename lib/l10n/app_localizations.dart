@@ -2595,12 +2595,6 @@ abstract class AppL10n {
   /// **'Appearance'**
   String get profileAppearance;
 
-  /// No description provided for @profileAppearanceValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Paper'**
-  String get profileAppearanceValue;
-
   /// No description provided for @profileShowOnboarding.
   ///
   /// In en, this message translates to:
@@ -3020,6 +3014,24 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'What\'s new'**
   String get updateNotes;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

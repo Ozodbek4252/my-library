@@ -88,7 +88,7 @@ class _ProgressSheetState extends ConsumerState<_ProgressSheet> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const AppSheet(
+      return AppSheet(
         child: SizedBox(
           height: 180,
           child: Center(
@@ -241,7 +241,7 @@ class _StepButton extends StatelessWidget {
             child: Text(
               label,
               style: isSymbol
-                  ? const TextStyle(fontSize: 20, color: AppColors.ink)
+                  ? TextStyle(fontSize: 20, color: AppColors.ink)
                   : AppText.sans(size: 14.5, weight: 600),
             ),
           ),

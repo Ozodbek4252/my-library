@@ -51,10 +51,10 @@ class _SkeletonState extends State<Skeleton>
             gradient: LinearGradient(
               begin: Alignment(-1 + t * 2 - .6, 0),
               end: Alignment(-1 + t * 2 + .6, 0),
-              colors: const [
-                Color(0xFFEAE3D6),
-                Color(0xFFF3EDE2),
-                Color(0xFFEAE3D6),
+              colors: [
+                AppColors.shimmerBase,
+                AppColors.shimmerShine,
+                AppColors.shimmerBase,
               ],
               stops: const [.08, .5, .92],
             ),

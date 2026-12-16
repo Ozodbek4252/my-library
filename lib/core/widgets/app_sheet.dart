@@ -35,14 +35,15 @@ class AppSheet extends StatelessWidget {
     this.radius = AppRadius.sheetSmall,
     this.padding = const EdgeInsets.fromLTRB(22, 20, 22, 30),
     this.maxHeightFraction = .88,
-    this.background = AppColors.paper,
-  });
+    Color? background,
+  }) : _background = background;
 
   final Widget child;
   final double radius;
   final EdgeInsets padding;
   final double maxHeightFraction;
-  final Color background;
+  final Color? _background;
+  Color get background => _background ?? AppColors.paper;
 
   @override
   Widget build(BuildContext context) {
@@ -148,7 +149,7 @@ Future<bool> showConfirmDialog(
               child: TextButton(
                 onPressed: () => Navigator.of(context).pop(false),
                 style: TextButton.styleFrom(
-                  foregroundColor: const Color(0xFF5A5248),
+                  foregroundColor: AppColors.inkSoft,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(AppRadius.button),
                   ),
@@ -158,7 +159,7 @@ Future<bool> showConfirmDialog(
                   style: AppText.sans(
                     size: 15,
                     weight: 500,
-                    color: const Color(0xFF5A5248),
+                    color: AppColors.inkSoft,
                   ),
                 ),
               ),
