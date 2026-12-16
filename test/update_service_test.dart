@@ -39,7 +39,7 @@ void main() {
     expect(r!.build, 2);
   });
 
-  test('fetchLatest asks the releases/latest endpoint of the repo', () async {
+  test('fetchLatest reads version.json from the latest release download', () async {
     Uri? asked;
     final s = service(MockClient((req) async {
       asked = req.url;
@@ -47,7 +47,21 @@ void main() {
     }));
     await s.fetchLatest();
     expect(asked.toString(),
-        'https://api.github.com/repos/a/b/releases/latest');
+        'https://github.com/a/b/releases/latest/download/version.json');
+  });
+
+  test('notes in other alphabets are read as UTF-8', () async {
+    final body = utf8.encode(jsonEncode({
+      'tag_name': 'v1.0.0+2',
+      'body': 'Новые полки, oʻzbekcha',
+      'assets': [
+        {'name': 'app.apk', 'browser_download_url': 'https://x/app.apk'},
+      ],
+    }));
+    // No charset, as GitHub sends for a downloaded file.
+    final s = service(MockClient((_) async => http.Response.bytes(body, 200,
+        headers: {'content-type': 'application/octet-stream'})));
+    expect((await s.fetchLatest())!.notes, 'Новые полки, oʻzbekcha');
   });
 
   test('fetchLatest returns null on HTTP 403', () async {

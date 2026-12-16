@@ -55,10 +55,27 @@ git tag "$tag"
 git push origin HEAD "$tag"
 
 apk=build/app/outputs/flutter-apk/app-release.apk
-if ! gh release create "$tag" "$apk" --title "$tag" --notes "$notes"; then
+
+# The app reads this file to learn about the newest build. It has the same
+# shape as a GitHub release. "+" must be written as %2B inside the URL.
+info=build/version.json
+python3 - "$tag" "$notes" "$apk" "$info" <<'PY'
+import json, os, sys
+tag, notes, apk, out = sys.argv[1:]
+url = "https://github.com/Ozodbek4252/my-library/releases/download/%s/%s" % (
+    tag.replace("+", "%2B"), os.path.basename(apk))
+data = {"tag_name": tag, "body": notes, "assets": [{
+    "name": os.path.basename(apk),
+    "browser_download_url": url,
+    "size": os.path.getsize(apk)}]}
+with open(out, "w", encoding="utf-8") as f:
+    json.dump(data, f, ensure_ascii=False)
+PY
+
+if ! gh release create "$tag" "$apk" "$info" --title "$tag" --notes "$notes"; then
   echo "The tag ${tag} is pushed but the release was not created." >&2
   echo "Do not run this script again. Retry just this step:" >&2
-  echo "  gh release create \"$tag\" $apk --title \"$tag\" --notes \"...\"" >&2
+  echo "  gh release create \"$tag\" $apk $info --title \"$tag\" --notes \"...\"" >&2
   exit 1
 fi
 

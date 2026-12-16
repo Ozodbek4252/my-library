@@ -29,12 +29,14 @@ class UpdateService {
   /// network or a rate limit must not break the app.
   Future<ReleaseInfo?> fetchLatest() async {
     try {
-      final response = await _client.get(
-        Uri.parse('https://api.github.com/repos/$repo/releases/latest'),
-        headers: const {'Accept': 'application/vnd.github+json'},
-      ).timeout(const Duration(seconds: 15));
+      // A plain file attached to the release, not the GitHub API. The API
+      // allows only 60 anonymous calls an hour for one internet address.
+      final response = await _client
+          .get(Uri.parse(
+              'https://github.com/$repo/releases/latest/download/version.json'))
+          .timeout(const Duration(seconds: 15));
       if (response.statusCode != 200) return null;
-      final json = jsonDecode(response.body);
+      final json = jsonDecode(utf8.decode(response.bodyBytes));
       if (json is! Map<String, dynamic>) return null;
       return ReleaseInfo.tryParse(json);
     } catch (_) {
