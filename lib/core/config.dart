@@ -14,7 +14,7 @@
 abstract final class AppConfig {
   static const bookApiBaseUrl = String.fromEnvironment(
     'BOOK_API_BASE_URL',
-    defaultValue: 'https://189.74.98.147.sslip.io/api/v1',
+    defaultValue: 'https://books.protolab.uz/api/v1',
   );
 
   /// Sanctum token, for when the service turns its auth middleware back on.
