@@ -2067,6 +2067,24 @@ abstract class AppL10n {
   /// **'Mark finished'**
   String get readingMarkFinished;
 
+  /// No description provided for @readingFinishTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as finished?'**
+  String get readingFinishTitle;
+
+  /// No description provided for @readingFinishMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} will move to your history as read.'**
+  String readingFinishMessage(String title);
+
+  /// No description provided for @readingFinishConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, I finished it'**
+  String get readingFinishConfirm;
+
   /// No description provided for @readingEmptyTitle.
   ///
   /// In en, this message translates to:

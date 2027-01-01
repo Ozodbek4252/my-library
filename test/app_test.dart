@@ -207,6 +207,47 @@ void main() {
     await teardownApp(tester);
   });
 
+  testWidgets('Mark finished asks first, and Not yet changes nothing',
+      (tester) async {
+    await start(tester);
+
+    await tester.tap(navItem('Reading'));
+    await settle(tester);
+    await tester.tap(find.text('Mark finished').first);
+    await settle(tester);
+
+    expect(find.text('Mark as finished?'), findsOneWidget);
+    await tester.tap(find.text('Not yet'));
+    await settle(tester);
+
+    final work = await (db.select(db.works)
+          ..where((w) => w.title.equals('Atomic Habits')))
+        .getSingle();
+    expect(work.readingStatus, 'reading');
+    expect(work.finishDate, isNull);
+
+    await teardownApp(tester);
+  });
+
+  testWidgets('confirming Mark finished closes the book', (tester) async {
+    await start(tester);
+
+    await tester.tap(navItem('Reading'));
+    await settle(tester);
+    await tester.tap(find.text('Mark finished').first);
+    await settle(tester);
+    await tester.tap(find.text('Yes, I finished it'));
+    await settle(tester);
+
+    final work = await (db.select(db.works)
+          ..where((w) => w.title.equals('Atomic Habits')))
+        .getSingle();
+    expect(work.readingStatus, 'read');
+    expect(work.finishDate, isNotNull);
+
+    await teardownApp(tester);
+  });
+
   testWidgets('the fine buttons either side move one page at a time',
       (tester) async {
     await start(tester);

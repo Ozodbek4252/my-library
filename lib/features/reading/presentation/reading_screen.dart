@@ -9,6 +9,7 @@ import '../../../core/theme/tokens.dart';
 import '../../../core/theme/typography.dart';
 import '../../../core/utils/formatting.dart';
 import '../../../core/widgets/app_buttons.dart';
+import '../../../core/widgets/app_sheet.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/book_cover.dart';
 import '../../../core/widgets/layout.dart';
@@ -284,6 +285,17 @@ class _ReadingCard extends ConsumerWidget {
                     height: 42,
                     fontSize: 13.5,
                     onPressed: () async {
+                      final l10n = context.l10n;
+                      // One tap by mistake must not close a book.
+                      final confirmed = await showConfirmDialog(
+                        context,
+                        title: l10n.readingFinishTitle,
+                        message: l10n.readingFinishMessage(entry.work.title),
+                        confirmLabel: l10n.readingFinishConfirm,
+                        cancelLabel: l10n.actionNotYet,
+                        destructive: false,
+                      );
+                      if (!confirmed) return;
                       await ref
                           .read(readingRepositoryProvider)
                           .finishReading(entry.work.id);

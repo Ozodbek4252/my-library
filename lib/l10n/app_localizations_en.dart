@@ -1156,6 +1156,17 @@ class AppL10nEn extends AppL10n {
   String get readingMarkFinished => 'Mark finished';
 
   @override
+  String get readingFinishTitle => 'Mark as finished?';
+
+  @override
+  String readingFinishMessage(String title) {
+    return '$title will move to your history as read.';
+  }
+
+  @override
+  String get readingFinishConfirm => 'Yes, I finished it';
+
+  @override
   String get readingEmptyTitle => 'Nothing on the go';
 
   @override

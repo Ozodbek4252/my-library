@@ -584,6 +584,14 @@
   "readingUpNext": "Up next · from your shelves",
   "readingUpdatePage": "Update page",
   "readingMarkFinished": "Mark finished",
+  "readingFinishTitle": "Mark as finished?",
+  "readingFinishMessage": "{title} will move to your history as read.",
+  "@readingFinishMessage": {
+    "placeholders": {
+      "title": {"type": "String"}
+    }
+  },
+  "readingFinishConfirm": "Yes, I finished it",
   "readingEmptyTitle": "Nothing on the go",
   "readingEmptyWithShelves": "Pick something from your shelves and set it to Reading.",
   "readingEmptyNoShelves": "Add a book to your library, then set it to Reading to track your progress here.",

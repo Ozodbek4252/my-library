@@ -1182,6 +1182,17 @@ class AppL10nRu extends AppL10n {
   String get readingMarkFinished => 'Отметить прочитанной';
 
   @override
+  String get readingFinishTitle => 'Отметить прочитанной?';
+
+  @override
+  String readingFinishMessage(String title) {
+    return '«$title» перейдёт в историю как прочитанная.';
+  }
+
+  @override
+  String get readingFinishConfirm => 'Да, я дочитал(а)';
+
+  @override
   String get readingEmptyTitle => 'Сейчас ничего не читается';
 
   @override

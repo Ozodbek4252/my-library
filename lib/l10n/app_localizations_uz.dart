@@ -1155,6 +1155,17 @@ class AppL10nUz extends AppL10n {
   String get readingMarkFinished => 'Tugatildi deb belgilash';
 
   @override
+  String get readingFinishTitle => 'Tugatildi deb belgilaysizmi?';
+
+  @override
+  String readingFinishMessage(String title) {
+    return '“$title” tarixga oʻqilgan kitob sifatida oʻtadi.';
+  }
+
+  @override
+  String get readingFinishConfirm => 'Ha, tugatdim';
+
+  @override
   String get readingEmptyTitle => 'Hozir hech nima oʻqilmayapti';
 
   @override
