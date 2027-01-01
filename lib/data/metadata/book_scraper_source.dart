@@ -7,6 +7,7 @@ import 'package:http_parser/http_parser.dart';
 
 import '../../core/utils/isbn.dart';
 import 'book_metadata.dart';
+import 'device_credentials.dart';
 
 /// The project's own lookup service — a database of Uzbek books that carries
 /// ISBNs the big providers do not have.
@@ -20,6 +21,7 @@ class BookScraperSource implements BookMetadataRepository {
     required this.baseUrl,
     http.Client? client,
     this.token,
+    this.credentials,
     this.timeout = const Duration(seconds: 5),
   }) : _client = client ?? http.Client();
 
@@ -30,6 +32,10 @@ class BookScraperSource implements BookMetadataRepository {
 
   /// Sanctum token, when the service has auth switched on.
   final String? token;
+
+  /// Where this install's own token lives. Used when no fixed [token] is set:
+  /// the source enrols with the service the first time a book is sent.
+  final DeviceCredentials? credentials;
 
   final Duration timeout;
   final http.Client _client;
@@ -164,12 +170,21 @@ class BookScraperSource implements BookMetadataRepository {
         ? null
         : File(coverImagePath);
 
-    final http.Response response;
+    Future<http.Response> send(String? bearer) =>
+        cover != null && cover.existsSync()
+            ? _postMultipart(payload, cover, bearer)
+            : _postJson(payload, bearer);
+
+    http.Response response;
     try {
-      response = await (cover != null && cover.existsSync()
-              ? _postMultipart(payload, cover)
-              : _postJson(payload))
-          .timeout(timeout);
+      response = await send(await _bearer()).timeout(timeout);
+
+      // The saved token may be old: the service replaces it when the same
+      // install enrols again. Get a fresh one and try once more.
+      if (response.statusCode == 401 && _usesOwnCredentials) {
+        await credentials!.clearToken();
+        response = await send(await _bearer()).timeout(timeout);
+      }
     } on TimeoutException {
       throw const MetadataException(MetadataFailure.network, 'Timed out');
     } catch (e) {
@@ -202,9 +217,61 @@ class BookScraperSource implements BookMetadataRepository {
     );
   }
 
-  Future<http.Response> _postJson(Map<String, dynamic> payload) => _client.post(
+  bool get _hasFixedToken => token != null && token!.isNotEmpty;
+
+  bool get _usesOwnCredentials => !_hasFixedToken && credentials != null;
+
+  /// The token to send with a submission: the fixed one from the build if
+  /// there is one, else this install's own, enrolling first if it has none.
+  Future<String?> _bearer() async {
+    if (_hasFixedToken) return token;
+    final store = credentials;
+    if (store == null) return null;
+
+    final saved = await store.readToken();
+    if (saved != null) return saved;
+
+    final response = await _client
+        .post(
+          _uri('/devices'),
+          headers: const {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+          },
+          body: jsonEncode({
+            'device_id': await store.deviceId(),
+            'platform': Platform.isIOS ? 'ios' : 'android',
+          }),
+        )
+        .timeout(timeout);
+
+    if (response.statusCode != 201 && response.statusCode != 200) {
+      throw MetadataException(
+        MetadataFailure.network,
+        'Enrolment failed: HTTP ${response.statusCode}',
+      );
+    }
+
+    final fresh = _decode(response)['token']?.toString();
+    if (fresh == null || fresh.isEmpty) {
+      throw const MetadataException(MetadataFailure.unknown, 'No token');
+    }
+    await store.saveToken(fresh);
+    return fresh;
+  }
+
+  Future<http.Response> _postJson(
+    Map<String, dynamic> payload,
+    String? bearer,
+  ) =>
+      _client.post(
         _uri('/books/suggestions'),
-        headers: _headers,
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+          if (bearer != null && bearer.isNotEmpty)
+            'Authorization': 'Bearer $bearer',
+        },
         body: jsonEncode(payload),
       );
 
@@ -214,12 +281,13 @@ class BookScraperSource implements BookMetadataRepository {
   Future<http.Response> _postMultipart(
     Map<String, dynamic> payload,
     File cover,
+    String? bearer,
   ) async {
     final request = http.MultipartRequest('POST', _uri('/books/suggestions'))
       ..headers.addAll({
         'Accept': 'application/json',
-        if (token != null && token!.isNotEmpty)
-          'Authorization': 'Bearer $token',
+        if (bearer != null && bearer.isNotEmpty)
+          'Authorization': 'Bearer $bearer',
       });
 
     payload.forEach((key, value) {

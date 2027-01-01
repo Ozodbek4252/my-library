@@ -5,6 +5,7 @@ import '../data/local/database.dart';
 import '../data/metadata/book_metadata.dart';
 import '../data/metadata/book_scraper_source.dart';
 import '../data/metadata/composite_metadata_repository.dart';
+import '../data/metadata/device_credentials.dart';
 import '../data/metadata/local_catalog_source.dart';
 import '../data/metadata/open_library_source.dart';
 import '../data/repositories/library_repository.dart';
@@ -54,6 +55,7 @@ final bookScraperSourceProvider = Provider<BookScraperSource?>((ref) {
   final source = BookScraperSource(
     baseUrl: AppConfig.bookApiBaseUrl,
     token: AppConfig.bookApiToken.isEmpty ? null : AppConfig.bookApiToken,
+    credentials: PreferencesDeviceCredentials(ref.watch(preferencesProvider)),
   );
   ref.onDispose(source.close);
   return source;
