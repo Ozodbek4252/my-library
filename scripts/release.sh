@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
 # Publishes a new build to GitHub Releases so the app can update itself.
 #
-# Usage: scripts/release.sh "What changed in this build"
+# Usage: scripts/release.sh "What changed in this build" [version-name]
+#
+# The build number always goes up by one. Give a version name, like 1.0.1, to
+# change the name people see. Without it, the name stays the same.
 #
 # Build releases only on the same Mac every time. Android installs an update
 # over the old app only when both are signed with the same key.
 set -euo pipefail
 
 notes="${1:-}"
+new_name="${2:-}"
 if [ -z "$notes" ]; then
   echo "Usage: scripts/release.sh \"release notes\"" >&2
   exit 1
@@ -33,6 +37,9 @@ fi
 # pubspec.yaml has a line like: version: 1.0.0+1
 current=$(grep -E '^version:' pubspec.yaml | head -1 | awk '{print $2}')
 name="${current%%+*}"
+if [ -n "$new_name" ]; then
+  name="$new_name"
+fi
 build="${current##*+}"
 next=$((build + 1))
 tag="v${name}+${next}"
